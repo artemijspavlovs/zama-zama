@@ -1,0 +1,32 @@
+# AWS Configuration
+aws_region = "eu-central-1"
+
+# Project Configuration
+project_name = "persons-api"
+environment  = "dev"
+
+# Network Configuration
+vpc_cidr           = "10.0.0.0/24"
+availability_zones = ["eu-central-1a", "eu-central-1b"]
+private_subnets    = ["10.0.0.0/27", "10.0.0.32/27"]
+public_subnets     = ["10.0.0.64/27", "10.0.0.96/27"]
+
+# SSL Certificate (optional - leave empty for HTTP only)
+certificate_arn = ""
+
+# Container Images
+# Replace with your ECR repository URLs or Docker Hub images
+api_image     = "123456789012.dkr.ecr.eu-central-1.amazonaws.com/persons-api:latest"
+gateway_image = "123456789012.dkr.ecr.eu-central-1.amazonaws.com/kong-gateway:latest"
+
+# ECS Task Configuration
+# Valid Fargate combinations: 256 CPU with 512/1024/2048 MB
+# These values are per-container, total must match Fargate limits
+api_cpu        = 128
+api_memory     = 256
+gateway_cpu    = 128
+gateway_memory = 256
+desired_count  = 1
+
+# Monitoring
+alert_email = "devops@pavlabs.dev"
